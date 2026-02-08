@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Head & Tail Game</title>
+
+    <link 
+        href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" 
+        rel="stylesheet"
+    >
+
+    <style>
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(6px);
+            border-radius: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+    </style>
+</head>
+<body class="d-flex justify-content-center align-items-center text-white">
+
+    <div id="startdiv" class="game-card p-5 text-center" style="display: block;">
+        <h1 class="mb-4">START PLAYING</h1>
+        <button id="startbutton" class="btn btn-info btn-lg px-5">
+            CLICK
+        </button>
+    </div>
+
+    <div id="gamediv" class="game-card p-5 text-center" style="display: none;">
+        <h1 class="mb-4">CHOOSE</h1>
+        <div class="d-flex justify-content-center gap-3">
+            <button id="headbutton" class="btn btn-warning btn-lg px-4">
+                HEAD
+            </button>
+            <button id="tailbutton" class="btn btn-warning btn-lg px-4">
+                TAIL
+            </button>
+        </div>
+    </div>
+
+    <!-- END SCREEN -->
+    <div id="enddiv" class="game-card p-5 text-center" style="display: none;">
+        <h1 class="mb-3">THANKS FOR PLAYING</h1>
+        <p id="enddivp" class="fs-5 mb-4"></p>
+        <button id="playagainbutton" class="btn btn-success btn-lg px-4">
+            PLAY AGAIN
+        </button>
+    </div>
+
+    <script>
+        const startdiv = document.querySelector('#startdiv')
+        const gamediv = document.querySelector('#gamediv')
+        const enddiv = document.querySelector('#enddiv')
+
+        const startbutton = document.querySelector('#startbutton')
+
+        const headbutton = document.querySelector('#headbutton')
+        const tailbutton = document.querySelector('#tailbutton')
+
+        const enddivp = document.querySelector('#enddivp')
+
+        const playagainbutton = document.querySelector('#playagainbutton')
+
+        let choose
+        let realanswer
+
+        startbutton.addEventListener('click' , function(){
+            gamediv.style.display = "block"
+            startdiv.style.display = "none"
+        })
+
+        headbutton.addEventListener('click',function () {
+            choose = 0
+            randomtoss()
+            checkanswer()
+            display()
+        })
+
+        tailbutton.addEventListener('click',function () {
+            choose = 1
+            randomtoss()
+            checkanswer()
+            display()
+        })
+
+        playagainbutton.addEventListener('click',function () {
+            realanswer = null
+            choose = null
+            enddiv.style.display = "none"
+            gamediv.style.display = "block"
+        })
+
+        function display(){
+            enddiv.style.display = "block"
+            gamediv.style.display = "none"
+        }
+
+        function randomtoss() {
+            const array = [0,1] 
+            realanswer = array[Math.floor(Math.random() * array.length)]
+            console.log(realanswer);
+        }
+
+        function checkanswer() {
+            enddiv.style.display = "block"
+            if (realanswer === choose) {
+                enddivp.innerHTML = "Congrats! You won the toss 🎉"
+            } else {
+                enddivp.innerHTML = "Oops! You lost the toss 😢"
+            }
+        }
+    </script>
+
+</body>
+</html>
